@@ -186,18 +186,21 @@ namespace PictureDatabase.Controllers
                     case ".jpg":
                         case ".jpeg": return File(path, "image/jpeg");
                     case ".gif": return File(path, "image/gif");
-                        case ".png": return File(path, "image/png");
+                    //  case ".png": return File(path, "image/png");
+                    default: return File(path, "image/*");
                 }
             
                 
             }
 
             //Default Picture
-            return File("", "image/jpeg");
+            // use a default image if not found
+            return File("Images/Default.jpg", "image/jpeg");
         }
 
         private bool MyPictureExists(int id)
         {
+            
             return _context.MyPictures.Any(e => e.PicturePk == id);
         }
     }
